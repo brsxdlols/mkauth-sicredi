@@ -9,6 +9,7 @@ function badge(text, button = false) {
         attributes: { 'data-webhook-template': 'webhook-123' },
         classList: { contains: name => button && name === 'webhook-trigger' },
         onclick: () => 'modal',
+        getAttribute(name) { return this.attributes[name] || null; },
         setAttribute(name, value) { this.attributes[name] = value; }
     };
 }
@@ -32,7 +33,7 @@ assert.match(manual.title, /Cancelamento solicitado.*aguardando confirmação/);
 assert.match(rejeitado.title, /Webhook não processado no MK-Auth/);
 assert.match(divergente.title, /valor divergente/);
 assert.match(desconhecido.title, /consulte os detalhes/);
-assert.match(combinado.title, /LIQUIDADO COMPE:.*outro banco/);
+assert.match(combinado.title, /LIQUIDADO COMPENSADO:.*outro banco/);
 assert.match(combinado.title, /LIQUIDADO CONCILIADO:.*conciliado pelo addon/);
 for (const item of badges.filter(item => item !== combinado)) {
     assert.ok(item.title.length <= 100);
@@ -40,8 +41,14 @@ for (const item of badges.filter(item => item !== combinado)) {
 }
 assert.equal(compe.attributes.tabindex, '0');
 assert.equal(compe.attributes.role, 'note');
-assert.match(compe.attributes['aria-label'], /^LIQUIDADO COMPE\./);
+assert.match(compe.attributes['aria-label'], /^LIQUIDADO COMPENSADO\./);
 assert.equal(conciliado.onclick, click);
 assert.equal(conciliado.attributes['data-webhook-template'], 'webhook-123');
-assert.deepEqual(badges.map(item => item.textContent), texts);
+assert.equal(compe.textContent, 'LIQUIDADO COMPENSADO');
+assert.equal(combinado.textContent, 'LIQUIDADO COMPENSADO, LIQUIDADO CONCILIADO');
+assert.deepEqual(badges.map(item => item.attributes['data-status-original']), texts);
+assert.equal(conciliado.textContent, texts[0]);
+vm.runInNewContext(source, { document: { querySelectorAll: () => badges } });
+assert.equal(compe.attributes['data-status-original'], 'LIQUIDADO COMPE');
+assert.equal(compe.textContent, 'LIQUIDADO COMPENSADO');
 console.log('PASS: descricoes de status, baixa versus pagamento, divergencias, multiplos eventos, acessibilidade e clique preservado.');

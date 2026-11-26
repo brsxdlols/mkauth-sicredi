@@ -27,16 +27,21 @@
     }
 
     document.querySelectorAll('.webhook-trigger, td[data-label="Resposta"] .badge').forEach(function (badge) {
-        var status = badge.textContent.trim();
+        var status = badge.getAttribute('data-status-original') || badge.textContent.trim();
         var statuses = status.split(/\s*,\s*/);
-        var text = statuses.map(function (item) {
-            return (statuses.length > 1 ? item + ': ' : '') + describe(item);
+        var labels = statuses.map(function (item) {
+            return /^LIQUIDADO COMPE(?:\s|$)/i.test(item) ? 'LIQUIDADO COMPENSADO' : item;
+        });
+        var text = statuses.map(function (item, index) {
+            return (statuses.length > 1 ? labels[index] + ': ' : '') + describe(item);
         }).join('\n\n');
+        badge.setAttribute('data-status-original', status);
+        badge.textContent = labels.join(', ');
         if (!badge.classList.contains('webhook-trigger')) {
             badge.setAttribute('tabindex', '0');
             badge.setAttribute('role', 'note');
         }
         badge.title = text;
-        badge.setAttribute('aria-label', status + '. ' + text);
+        badge.setAttribute('aria-label', labels.join(', ') + '. ' + text);
     });
 })();

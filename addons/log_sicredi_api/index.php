@@ -248,7 +248,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     </div>
 </div>
 <?php include('../../baixo.php'); ?>
-<script src="../rel_conciliacao_sicredi/status-tooltips.js?v=20261126-2"></script>
+<script src="../rel_conciliacao_sicredi/status-tooltips.js?v=20261126-3"></script>
 <script src="../../menu.js.hhvm"></script>
 </body>
 </html>
