@@ -26,16 +26,18 @@ const texts = badges.map(item => item.textContent);
 const source = fs.readFileSync(path.join(__dirname, '../addons/rel_conciliacao_sicredi/status-tooltips.js'), 'utf8');
 vm.runInNewContext(source, { document: { querySelectorAll: () => badges } });
 
-assert.match(conciliado.title, /addon vinculou o evento ao título/);
-assert.match(conciliado.title, /tarifa é confirmada separadamente/);
-assert.match(conciliado.title, /Clique para abrir o webhook/);
-assert.match(compe.title, /outra instituição financeira/);
-assert.match(manual.title, /não comprova a conclusão do cancelamento nem um novo pagamento/);
-assert.match(rejeitado.title, /não significa que o banco recusou o pagamento/);
-assert.match(divergente.title, /valor recebido difere/);
-assert.match(desconhecido.title, /rótulo sozinho não confirma pagamento/);
-assert.match(combinado.title, /LIQUIDADO COMPE:.*outra instituição/);
-assert.match(combinado.title, /LIQUIDADO CONCILIADO:.*addon vinculou/);
+assert.equal(conciliado.title, 'Pagamento confirmado pelo Sicredi e conciliado pelo addon no MK-Auth.');
+assert.equal(compe.title, 'Pagamento do boleto realizado em outro banco, via compensação.');
+assert.match(manual.title, /Cancelamento solicitado.*aguardando confirmação/);
+assert.match(rejeitado.title, /Webhook não processado no MK-Auth/);
+assert.match(divergente.title, /valor divergente/);
+assert.match(desconhecido.title, /consulte os detalhes/);
+assert.match(combinado.title, /LIQUIDADO COMPE:.*outro banco/);
+assert.match(combinado.title, /LIQUIDADO CONCILIADO:.*conciliado pelo addon/);
+for (const item of badges.filter(item => item !== combinado)) {
+    assert.ok(item.title.length <= 100);
+    assert.ok(!item.title.includes('\n'));
+}
 assert.equal(compe.attributes.tabindex, '0');
 assert.equal(compe.attributes.role, 'note');
 assert.match(compe.attributes['aria-label'], /^LIQUIDADO COMPE\./);

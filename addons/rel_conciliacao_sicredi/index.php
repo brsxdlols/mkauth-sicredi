@@ -574,7 +574,7 @@ function sicredi_page_url($filters, $page)
 </template>
 <?php endforeach; ?>
 <script src="webhook-modal.js"></script>
-<script src="status-tooltips.js?v=20261126"></script>
+<script src="status-tooltips.js?v=20261126-2"></script>
 <?php include('../../baixo.php'); ?>
 <script src="../../menu.js.hhvm"></script>
 </body>
