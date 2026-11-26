@@ -166,3 +166,7 @@ Aplicacao com evidencia da API:
 Para revisar um periodo maior, aumente `--days`. A instalacao executa apenas a simulacao de tarifas; as execucoes seguintes do cron aplicam a conciliacao. Nao altere tarifas manualmente para um valor global: cada carteira tem seus proprios debitos.
 
 O relatorio destaca o valor original do titulo e os juros pagos informados no webhook de liquidacao. Multa e exibida separadamente quando houver. Eventos repetidos nao somam encargos; pedidos de baixa manual e campos ausentes aparecem como nao informados.
+
+## Descricao dos status
+
+Passe o mouse sobre o status nas telas de baixas e logs para ver a explicacao contextual. COMPE identifica pagamentos em outras instituicoes; CONCILIADO indica o tratamento do evento pelo addon no MK-Auth. A confirmacao da tarifa e independente. Os textos tambem descrevem Pix, rede Sicredi, baixas manuais, divergencias de valor e rejeicoes de processamento. O clique no status do relatorio continua abrindo o modal do webhook.

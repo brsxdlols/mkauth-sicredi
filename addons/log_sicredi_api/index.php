@@ -49,6 +49,8 @@
         tr:nth-child(even) td { background: #f8fbfd; }
         .scroll { overflow: visible; max-height: none; border: 1px solid #dfe5ec; border-radius: 6px; }
         .badge { display: inline-block; padding: 3px 7px; border-radius: 4px; font-weight: 700; font-size: 12px; background: #edf3f8; color: #405263; }
+        .badge[title] { cursor: help; }
+        .badge[tabindex]:focus-visible { outline: 2px solid var(--sicredi-dark); outline-offset: 3px; }
         .ok { background: #e7f6ee; color: #17643b; }
         .warn { background: #fff4df; color: #855800; }
         .err { background: #fdecec; color: #a12b2b; }
@@ -246,6 +248,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     </div>
 </div>
 <?php include('../../baixo.php'); ?>
+<script src="../rel_conciliacao_sicredi/status-tooltips.js?v=20261126"></script>
 <script src="../../menu.js.hhvm"></script>
 </body>
 </html>
