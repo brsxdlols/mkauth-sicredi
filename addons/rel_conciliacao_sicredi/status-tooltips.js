@@ -30,7 +30,9 @@
         var status = badge.getAttribute('data-status-original') || badge.textContent.trim();
         var statuses = status.split(/\s*,\s*/);
         var labels = statuses.map(function (item) {
-            return /^LIQUIDADO COMPE(?:\s|$)/i.test(item) ? 'LIQUIDADO COMPENSADO' : item;
+            if (/^LIQUIDADO COMPE(?:\s|$)/i.test(item)) return 'COMPENSADO';
+            if (/^LIQUIDADO$/i.test(item)) return 'PAGO';
+            return item.replace(/^LIQUIDADO\s+/i, '');
         });
         var text = statuses.map(function (item, index) {
             return (statuses.length > 1 ? labels[index] + ': ' : '') + describe(item);
